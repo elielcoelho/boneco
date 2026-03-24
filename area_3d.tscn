@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://df3tiwc2wx1h5"]
+
+[ext_resource type="Script" uid="uid://ctsmvpbh3jfnf" path="res://area_3d.gd" id="1_ti8w2"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_t1ekm"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_rj7n6"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ti8w2"]
+albedo_color = Color(1, 1, 0, 1)
+emission_enabled = true
+emission = Color(1, 0.9607843, 0, 1)
+emission_energy_multiplier = 16.0
+grow_amount = -1.055
+
+[node name="Area3D" type="Area3D" unique_id=2110648493 groups=["bolas"]]
+script = ExtResource("1_ti8w2")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1466843381]
+shape = SubResource("SphereShape3D_t1ekm")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=2088141605]
+mesh = SubResource("SphereMesh_rj7n6")
+surface_material_override/0 = SubResource("StandardMaterial3D_ti8w2")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
